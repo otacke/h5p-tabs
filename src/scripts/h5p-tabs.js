@@ -141,7 +141,7 @@ export default class Tabs extends H5P.EventDispatcher {
         const tab = new Tab(
           {
             id: index,
-            label: Util.purifyHTML(tabParams.metadata?.title || `Tab ${index}`),
+            label: Util.toPlainText(tabParams.metadata?.title || `Tab ${index}`),
             uuid: uuid,
           },
           {
@@ -168,7 +168,7 @@ export default class Tabs extends H5P.EventDispatcher {
 
     if (!this.tabs.length) {
       dom.classList.add('h5p-tabs-message');
-      dom.innerHTML = this.dictionary.get('l10n.noContent');
+      dom.innerText = this.dictionary.get('l10n.noContent');
       return dom;
     }
 
